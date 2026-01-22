@@ -1,103 +1,165 @@
-import Image from "next/image";
+import Link from 'next/link'
+import { ArrowRight, Code, Database, Zap, Palette, Globe, Shield, Layers, Rocket, Box } from 'lucide-react'
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const features = [
+    {
+      title: 'App Router',
+      description: '基于文件系统的路由，支持布局、嵌套路由和并行路由',
+      icon: Layers,
+      href: '/routing',
+      color: 'bg-blue-500'
+    },
+    {
+      title: 'Server Components',
+      description: '服务端渲染组件，提升性能和SEO',
+      icon: Database,
+      href: '/server-components',
+      color: 'bg-green-500'
+    },
+    {
+      title: 'API Routes',
+      description: '内置API路由，轻松创建后端接口',
+      icon: Code,
+      href: '/api-examples',
+      color: 'bg-purple-500'
+    },
+    {
+      title: 'Data Fetching',
+      description: '多种数据获取方式：SSR、SSG、ISR',
+      icon: Zap,
+      href: '/data-fetching',
+      color: 'bg-yellow-500'
+    },
+    {
+      title: 'Styling',
+      description: 'CSS Modules、Tailwind CSS、CSS-in-JS',
+      icon: Palette,
+      href: '/styling',
+      color: 'bg-pink-500'
+    },
+    {
+      title: 'Internationalization',
+      description: '多语言支持和国际化',
+      icon: Globe,
+      href: '/i18n',
+      color: 'bg-indigo-500'
+    },
+    {
+      title: 'Authentication',
+      description: '用户认证和授权',
+      icon: Shield,
+      href: '/auth',
+      color: 'bg-red-500'
+    },
+    {
+      title: 'Forms & Validation',
+      description: '表单处理和验证',
+      icon: Code,
+      href: '/forms',
+      color: 'bg-orange-500'
+    },
+    {
+      title: 'useOptimistic',
+      description: 'React 19 乐观更新 Hook，提升用户体验',
+      icon: Rocket,
+      href: '/optimistic',
+      color: 'bg-teal-500'
+    },
+    {
+      title: 'State Management',
+      description: 'React 状态管理：useState、useReducer、Context API',
+      icon: Box,
+      href: '/state-management',
+      color: 'bg-cyan-500'
+    }
+  ]
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+      <div className="container mx-auto px-4 py-16">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <h1 className="text-5xl font-bold text-gray-900 mb-6">
+            Next.js 学习项目
+          </h1>
+          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+            这是一个全面的Next.js学习项目，展示了Next.js的各种特性和最佳实践。
+            通过实际示例来学习App Router、Server Components、API Routes等核心概念。
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+
+        {/* Features Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-16">
+          {features.map((feature) => (
+            <Link
+              key={feature.title}
+              href={feature.href}
+              className="group block"
+            >
+              <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 h-full border border-gray-200 hover:border-gray-300">
+                <div className={`inline-flex p-3 rounded-lg ${feature.color} text-white mb-4`}>
+                  <feature.icon className="w-6 h-6" />
+                </div>
+                <h3 className="text-lg font-semibold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
+                  {feature.title}
+                </h3>
+                <p className="text-gray-600 text-sm leading-relaxed">
+                  {feature.description}
+                </p>
+                <div className="flex items-center mt-4 text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-sm font-medium">了解更多</span>
+                  <ArrowRight className="w-4 h-4 ml-1" />
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        {/* Quick Start Section */}
+        <div className="bg-white rounded-xl shadow-lg p-8 mb-16">
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">快速开始</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">开发服务器</h3>
+              <div className="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                npm run dev
+              </div>
+              <p className="text-gray-600 mt-2 text-sm">
+                启动开发服务器，访问 http://localhost:3000
+              </p>
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-4">构建生产版本</h3>
+              <div className="bg-gray-900 text-green-400 p-4 rounded-lg font-mono text-sm">
+                npm run build
+              </div>
+              <p className="text-gray-600 mt-2 text-sm">
+                构建优化后的生产版本
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Project Structure */}
+        <div className="bg-white rounded-xl shadow-lg p-8">
+          <h2 className="text-2xl font-bold text-gray-900 mb-6">项目结构</h2>
+          <div className="bg-gray-50 rounded-lg p-4 font-mono text-sm">
+            <div className="text-gray-600">nextjs-learning-project/</div>
+            <div className="ml-4 text-gray-600">├── src/</div>
+            <div className="ml-8 text-gray-600">├── app/</div>
+            <div className="ml-12 text-gray-600">├── layout.tsx</div>
+            <div className="ml-12 text-gray-600">├── page.tsx</div>
+            <div className="ml-12 text-gray-600">├── globals.css</div>
+            <div className="ml-8 text-gray-600">├── components/</div>
+            <div className="ml-8 text-gray-600">├── lib/</div>
+            <div className="ml-8 text-gray-600">└── types/</div>
+            <div className="ml-4 text-gray-600">├── public/</div>
+            <div className="ml-4 text-gray-600">├── package.json</div>
+            <div className="ml-4 text-gray-600">└── next.config.ts</div>
+          </div>
+        </div>
+      </div>
     </div>
-  );
+  )
 }
